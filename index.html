@@ -61,7 +61,8 @@
         #tab6:checked ~ .buttons-grid label[for="tab6"],
         #tab7:checked ~ .buttons-grid label[for="tab7"],
         #tab8:checked ~ .buttons-grid label[for="tab8"],
-        #tab9:checked ~ .buttons-grid label[for="tab9"] {
+        #tab9:checked ~ .buttons-grid label[for="tab9"],
+        #tab10:checked ~ .buttons-grid label[for="tab10"] {
             background-color: #e6be80;
             font-weight: 600;
         }
@@ -84,7 +85,8 @@
         #tab6:checked ~ .story-viewer #story-6,
         #tab7:checked ~ .story-viewer #story-7,
         #tab8:checked ~ .story-viewer #story-8,
-        #tab9:checked ~ .story-viewer #story-9 {
+        #tab9:checked ~ .story-viewer #story-9,
+        #tab10:checked ~ .story-viewer #story-10 {
             display: block;
         }
 
@@ -115,7 +117,11 @@
         /* Переключение частей для «Предвестники серьёзных разговоров» */
         #s9-p1:checked ~ .parts-grid label[for="s9-p1"],
         #s9-p2:checked ~ .parts-grid label[for="s9-p2"],
-        #s9-p3:checked ~ .parts-grid label[for="s9-p3"] {
+        #s9-p3:checked ~ .parts-grid label[for="s9-p3"],
+        /* Переключение частей для «Несбывшийся» */
+        #s10-p1:checked ~ .parts-grid label[for="s10-p1"],
+        #s10-p2:checked ~ .parts-grid label[for="s10-p2"],
+        #s10-p3:checked ~ .parts-grid label[for="s10-p3"] {
             background-color: #e6be80;
             font-weight: 600;
         }
@@ -126,7 +132,10 @@
 
         #s9-p1:checked ~ #story-9-part-1,
         #s9-p2:checked ~ #story-9-part-2,
-        #s9-p3:checked ~ #story-9-part-3 {
+        #s9-p3:checked ~ #story-9-part-3,
+        #s10-p1:checked ~ #story-10-part-1,
+        #s10-p2:checked ~ #story-10-part-2,
+        #s10-p3:checked ~ #story-10-part-3 {
             display: block;
         }
 
@@ -168,6 +177,7 @@
     <input type="radio" name="tabs" id="tab7">
     <input type="radio" name="tabs" id="tab8">
     <input type="radio" name="tabs" id="tab9">
+    <input type="radio" name="tabs" id="tab10">
 
     <!-- Кнопки названий -->
     <div class="buttons-grid">
@@ -180,6 +190,7 @@
         <label class="story-btn" for="tab7">Миф о романтической любви</label>
         <label class="story-btn" for="tab8">Вырастешь — поймёшь!</label>
         <label class="story-btn" for="tab9">Предвестники серьёзных разговоров</label>
+        <label class="story-btn" for="tab10">Несбывшийся</label>
     </div>
 
     <!-- Блок вывода текста -->
@@ -1073,10 +1084,62 @@
 
 — Учитывая, как глубоко ты бывал у меня внутри — во всех смыслах! — как я тебе доверял и доверяю, неужели ты думаешь, что можешь хоть на гран мне разонравиться?!</div>
             </div>
-        </div>
+<!-- 10. Несбывшийся (с частями) -->
+        <div class="story-panel" id="story-10">
+            <div class="story-info">| Название: «Несбывшийся»
+| Фэндом: #Bleach
+| Направленность: слэш, смешанная
+| Пейринг: #НнойТес (#Ннойтора_Джилга/#Тесла_Линдокруз)
+| Рейтинг: NC-21
+| Метки: экшн, жестокость, ❗️ смерть второстепенных персонажей, ❗️ гуро, ❗️ изнасилование, ❗️ каннибализм, ❗️ ворарефилия, PWP, преданность, счастливый финал
+| Автор: #КавайнаяАкулка
+| Саммари: Высшая честь для Ннойторы — пасть в бою, захлёбываясь в собственной крови.
+За честь своего господина Тесла вполне готов умереть.</div>
 
-    </div>
-</div>
+            <!-- Скрытые переключатели частей -->
+            <input type="radio" name="story10-parts" id="s10-p1" checked>
+            <input type="radio" name="story10-parts" id="s10-p2">
+            <input type="radio" name="story10-parts" id="s10-p3">
+
+            <!-- Кнопки частей -->
+            <div class="parts-grid">
+                <label class="part-btn" for="s10-p1">Часть 1</label>
+                <label class="part-btn" for="s10-p2">Часть 2</label>
+                <label class="part-btn" for="s10-p3">Часть 3</label>
+            </div>
+
+            <!-- Часть 1 -->
+            <div class="part-panel" id="story-10-part-1">
+                <div class="story-info">TW: характерная для канона жестокость ❗️
+<a href="https://telegra.ph/Nesbyvshijsya-chast-1-07-13" target="_blank">Открыть оригинал на Telegraph ↗</a></div>
+                <div class="story-text">Пример текста части 1.
+Сюда вставляется основной текст...</div>
+            </div>
+
+            <!-- Часть 2 -->
+            <div class="part-panel" id="story-10-part-2">
+                <div class="story-info">TW: групповое изнасилование ❗️
+<a href="https://telegra.ph/Nesbyvshijsya-chast-2-07-13" target="_blank">Открыть оригинал на Telegraph ↗</a></div>
+                <div class="story-text">Пример текста части 2.
+Сюда вставляется основной текст...</div>
+            </div>
+
+            <!-- Часть 3 -->
+            <div class="part-panel" id="story-10-part-3">
+                <div class="story-info">TW: гуро, каннибализм ❗️
+хэппи-энд
+<a href="https://telegra.ph/Nesbyvshijsya-chast-3-07-13" target="_blank">Открыть оригинал на Telegraph ↗</a></div>
+                <div class="story-text">Пример текста части 3.
+Сюда вставляется основной текст...</div>
+            </div>
+
+        </div> <!-- закрывает story-10 -->
+
+    </div> <!-- закрывает story-viewer -->
+</div> <!-- закрывает container -->
+
+</body>
+</html>
 
 </body>
 </html>
