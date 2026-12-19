@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека драбблов</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Прячем радио-переключатели */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Сетка кнопок */
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .story-btn {
+            background-color: #f7ddb3;
+            color: #111111;
+            border: 1.5px solid #111111;
+            border-radius: 6px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+            min-width: 140px;
+            user-select: none;
+        }
+
+        .story-btn:hover {
+            background-color: #f0cf99;
+        }
+
+        /* Подсветка активной кнопки */
+        #sh-tab1:checked ~ .buttons-grid label[for="sh-tab1"],
+        #sh-tab2:checked ~ .buttons-grid label[for="sh-tab2"],
+        #sh-tab3:checked ~ .buttons-grid label[for="sh-tab3"],
+        #sh-tab4:checked ~ .buttons-grid label[for="sh-tab4"],
+        #sh-tab5:checked ~ .buttons-grid label[for="sh-tab5"],
+        #sh-tab6:checked ~ .buttons-grid label[for="sh-tab6"],
+        #sh-tab7:checked ~ .buttons-grid label[for="sh-tab7"],
+        #sh-tab8:checked ~ .buttons-grid label[for="sh-tab8"],
+        #sh-tab9:checked ~ .buttons-grid label[for="sh-tab9"] {
+            background-color: #e6be80;
+            font-weight: 600;
+        }
+
+        /* Контейнер текста */
+        .story-panel {
+            display: none;
+            margin-top: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            padding: 20px 24px;
+            background-color: #fafafa;
+        }
+
+        #sh-tab1:checked ~ .story-viewer #sh-story-1,
+        #sh-tab2:checked ~ .story-viewer #sh-story-2,
+        #sh-tab3:checked ~ .story-viewer #sh-story-3,
+        #sh-tab4:checked ~ .story-viewer #sh-story-4,
+        #sh-tab5:checked ~ .story-viewer #sh-story-5,
+        #sh-tab6:checked ~ .story-viewer #sh-story-6,
+        #sh-tab7:checked ~ .story-viewer #sh-story-7,
+        #sh-tab8:checked ~ .story-viewer #sh-story-8,
+        #sh-tab9:checked ~ .story-viewer #sh-story-9 {
+            display: block;
+        }
+
+        .story-info {
+            background-color: #fdf6e9;
+            border-left: 3px solid #111111;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.92em;
+            color: #222222;
+            white-space: pre-line;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .story-text {
+            white-space: pre-line;
+            font-size: 1.02em;
+            line-height: 1.75;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Скрытые переключатели -->
+    <input type="radio" name="sherlock-tabs" id="sh-tab1">
+    <input type="radio" name="sherlock-tabs" id="sh-tab2">
+    <input type="radio" name="sherlock-tabs" id="sh-tab3">
+    <input type="radio" name="sherlock-tabs" id="sh-tab4">
+    <input type="radio" name="sherlock-tabs" id="sh-tab5">
+    <input type="radio" name="sherlock-tabs" id="sh-tab6">
+    <input type="radio" name="sherlock-tabs" id="sh-tab7">
+    <input type="radio" name="sherlock-tabs" id="sh-tab8">
+    <input type="radio" name="sherlock-tabs" id="sh-tab9">
+
+    <!-- Кнопки названий -->
+    <div class="buttons-grid">
+        <label class="story-btn" for="sh-tab1">Возможность</label>
+        <label class="story-btn" for="sh-tab2">Встреча</label>
+        <label class="story-btn" for="sh-tab3">Важный вопрос</label>
+        <label class="story-btn" for="sh-tab4">Общая ванная</label>
+        <label class="story-btn" for="sh-tab5">Джон или ничего</label>
+        <label class="story-btn" for="sh-tab6">Вампирская история Лестрейда</label>
+        <label class="story-btn" for="sh-tab7">Письма в тишину</label>
+        <label class="story-btn" for="sh-tab8">Рядом</label>
+        <label class="story-btn" for="sh-tab9">Смешная мечта</label>
+    </div>
+
+    <!-- Блок вывода текста -->
+    <div class="story-viewer">
+
+        <!-- 1. Возможность -->
+        <div class="story-panel" id="sh-story-1">
+            <div class="story-info">#sherlock #johnlok? #DRABL #AlisaApril
+Возможность
+Описание: драбл</div>
+            <div class="story-text">– Отпусти Джона.
+
+– Отпусти Джона! Отпусти Джона! Отпусти Джона! Ну разумеется. Кроме этой фразы ничего больше не хочешь сказать? Что я собираюсь сделать с тобой, совсем не интересует?
+
+– Ты сделаешь со мной всё, что захочешь. Я никак не могу на это повлиять. А вот выкупить свободу Джону – в моих возможностях.
+
+– Это ты так думаешь. Ладно. Ты – брысь! Пока я не передумал. А с тобой... продолжим.</div>
+        </div>
+
+        <!-- 2. Встреча -->
+        <div class="story-panel" id="sh-story-2">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Встреча
+Описание: драбл</div>
+            <div class="story-text">– Знаешь... Наша встреча спасла мне жизнь. Вечером того дня я собирался... Револьвер уже лежал на тумбочке.
+
+– Джон, ты бы не стал... Не стал, правда?</div>
+        </div>
+
+        <!-- 3. Важный вопрос -->
+        <div class="story-panel" id="sh-story-3">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Важный вопрос
+Содержание: драбл</div>
+            <div class="story-text">– Джон, у тебя со мной было больше оргазмов или нервных срывов? Тут в статье про гармоничные отношения сказано... Ну что ты смеёшься, я серьёзно спрашиваю!</div>
+        </div>
+
+        <!-- 4. Общая ванная -->
+        <div class="story-panel" id="sh-story-4">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Общая ванная
+Содержание: драбл</div>
+            <div class="story-text">Соглашаясь снимать жильё вместе, Джон не сразу заметил, что у них будет общая душевая. Причем двери в ней стеклянные. Но не такие стеклянные, что всё видно, как через окно, но виден как бы силуэт, что там человек делает.
+
+Принимая это, Джон ходит в душ специально в то время, когда Шерлок дома, сидит в кресле, напротив двери в душевую.
+
+И Джон в курсе, что все его движения, манипуляции, Шерлоку прекрасно видны.
+
+Это у них такая негласная договоренность, что Шерлоку приятно на него так смотреть, а Джон как бы не возражает, и дает ему это делать.
+
+ПС Кто знает, в каком фанфике была подобная сцена, подкажите. Ибо у меня только вот такой обрывок в воспоминаниях.
+
+Картинка от нейросети</div>
+        </div>
+
+        <!-- 5. Джон или ничего -->
+        <div class="story-panel" id="sh-story-5">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Джон или ничего
+Описание: драбл</div>
+            <div class="story-text">– Итак, что ты выберешь? Спасти весь мир или одного жалкого смертн...
+
+– Джона.
+
+– Кхм... Ты не понимаешь. Исчезнет весь остальной мир. Вы вдвоём останетесь среди вечной и бесконечной пустоты.
+
+– Джона.
+
+– Кхм. Шерлок, спасибо, конечно. Но ты не думаешь, что...
+
+– Ты хочешь умереть?
+
+– Нет. Я хочу жить и дальше. С тобой. В этом лучшем из миров. Но если...
+
+– Но если без тебя, этот мир мне не нужен. Пусть забирает.
+
+...
+
+– И что теперь? Чем мы дышим, хотелось бы мне знать?
+
+– Не важно. Иди сюда...
+
+– Ммм...
+
+...
+
+– Ты... что это?
+
+– Новый мир, я полагаю. Нам с тобой выпадет честь стать его создателями.
+
+– Как думаешь, получится снизить в нём градус занудства?
+
+– Учитывая, что он наполовину от меня? Едва ли.
+
+Коллаж Мези
+Картинка с космосом от нейросети</div>
+        </div>
+
+        <!-- 6. Вампирская история Лестрейда -->
+        <div class="story-panel" id="sh-story-6">
+            <div class="story-info">#sherlock #DRABL #AlisaApril
+Вампирская история Лестрейда
+Описание: драбл</div>
+            <div class="story-text">Грег сделал несколько вдохов. Перед смертью не надышишься. Буквально.
+
+Они оба были в зале. Стояли рядом и ждали его.
+
+Привычно улыбнулись, медленно подошли. Обняли с двух сторон, уткнулись. Он уже заметил, что кровь его они пьют как через силу. Горькое лекарство, без которого не выжить. А вот дышать им любят. Угощать вкусностями и гулять с ним по парку.
+
+– Шерлок, Майкрофт. Несмотря на то, чем это всё должно закончиться, хочу сказать вам спасибо. Это был лучший месяц в моей жизни. Я за всю прошлую жизнь не получал столько заботы, ласки и любви, сколько в эти дни от вас двоих. И могу попросить. Постарайтесь сделать это быстро и не очень больно.
+
+Интересно, кто из них двоих оборвёт его жизнь? Неужели Майкрофт? С ним было так интересно говорить. Он будто знал всё на свете.
+
+Грег невольно сжал кулаки и зажмурился.
+
+– А можем мы вместо этого предложить вам остаться с нами и дальше? На неопределённый срок.
+
+Коллаж Мези</div>
+        </div>
+
+        <!-- 7. Письма в тишину -->
+        <div class="story-panel" id="sh-story-7">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Письма в тишину
+Описание: смс-ки. ПостРейхенбах. Драбл.</div>
+            <div class="story-text">"Джон, мне правда жаль".
+
+"Джон, я не думал, что ты будешь так глубоко горевать обо мне".
+
+"Джон, я вообще не думал, что кто-то будет обо мне горевать. Тем более – ты".
+
+"Джон, я не знал, что ты считал меня другом. Я никогда не был ничьим другом".
+
+"Джон, в те минуты мне казалось, что это единственный выход. Я думал только о том, как обыграть Мориарти. Его шаг, мой шаг. Его выстрел. Мой шок. Моё почти отчаяние, что он выиграет. Мой прыжок. Я не думал, что этим причиняю кому-то боль. Тебе..."
+
+"Джон, только вдали от тебя я понял, что такое тоска по другому человеку. Что такое боль от потери".
+
+"Джон, я вижу, ты читаешь. Это даёт мне надежду, что однажды ты ответишь".
+
+"Джон, я буду ждать этого. Сейчас я жду отметки "прочитано". Я не думал, что будет так больно писать в тишину. Но я рад, что мне есть кому это писать".
+
+"Что я могу сделать, чтобы ты простил меня?"
+
+***
+
+"Извинись".
+
+Коллаж Мези</div>
+        </div>
+
+        <!-- 8. Рядом -->
+        <div class="story-panel" id="sh-story-8">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Рядом</div>
+            <div class="story-text">– Шерлок? Я же чувствую, с тобой что-то не так. Не хочешь мне рассказать?
+
+– Джон...
+
+– Послушай, что бы там ни было, я могу тебе помочь. Или, хотя бы, дать совет. Во всяком случае, ты не останешься один на один с твоей проблемой.
+
+– Сомневаюсь.
+
+– Холмс!
+
+– Джон... помнишь, когда-то я говорил тебе, что мечтаю иногда возвращаться в прошлое и снова проживать лучшие моменты.
+
+– Да. Ты говорил такое, но это же невозможно.
+
+– Как видишь, возможно.
+
+– Холмс, но тогда... что случилось там?.. У тебя? Я – умер?
+
+– Ты полагаешь, что только смерть могла отлучить тебя от меня?
+
+– А разве нет?
+
+– Ох, Джон... Позволь мне просто побыть с тобой. Здесь и сейчас. Пока ты ещё... такой.
+
+– Холмс... Не пугай меня. Ведь я бы никогда...
+
+– Просто позволь.
+
+Мне.
+
+Ещё немного.
+
+Побыть.
+
+Рядом.</div>
+        </div>
+
+        <!-- 9. Смешная мечта -->
+        <div class="story-panel" id="sh-story-9">
+            <div class="story-info">#sherlock #johnlok #DRABL #AlisaApril
+Смешная мечта</div>
+            <div class="story-text">Каждые полгода нам обнуляют память, кроме базовых навыков, чтобы не формировались как личность.
+
+Я не помню этого человека. Но вижу, что он помнит меня. Каждый раз когда он заезжает на нашу автомойку, я вижу в его глазах неизбывную грусть. И он всегда выбирает меня.
+
+"ДЖОН" – написано на моем бейджике. Он называет меня по имени не глядя на него.
+
+Я уже знаю, что его зовут мистер Холмс. Я люблю мыть и полировать его машину. Чёрную и блестящую.
+
+Он всегда находит время поймать мой взгляд, пока коротает время мойки с чёрным кофе и пончиком с розовой посыпкой.
+
+Он всегда улыбается мне, перед тем как уехать.
+
+Мой срок обновления памяти уже скоро. Прежде я не боялся его, но теперь... Я не хочу забывать Холмса. Его улыбку. Тепло его взгляда. Я догадываюсь, что уже забывал его прежде. Интересно, сколько раз.
+
+Я мечтаю после обновления памяти проснуться у него в доме. Его личным андроидом.
+
+Смешная мечта...
+
+Неужели я скоро забуду его? Снова?</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
