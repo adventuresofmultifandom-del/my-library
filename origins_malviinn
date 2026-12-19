@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека драбблов</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .story-btn {
+            background-color: #f7ddb3;
+            color: #111111;
+            border: 1.5px solid #111111;
+            border-radius: 6px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+            min-width: 140px;
+            user-select: none;
+        }
+
+        .story-btn:hover {
+            background-color: #f0cf99;
+        }
+
+        #story-tab1:checked ~ .buttons-grid label[for="story-tab1"],
+        #story-tab2:checked ~ .buttons-grid label[for="story-tab2"] {
+            background-color: #e6be80;
+            font-weight: 600;
+        }
+
+        .story-panel {
+            display: none;
+            margin-top: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            padding: 20px 24px;
+            background-color: #fafafa;
+        }
+
+        #story-tab1:checked ~ .story-viewer #story-panel-1,
+        #story-tab2:checked ~ .story-viewer #story-panel-2 {
+            display: block;
+        }
+
+        .story-info {
+            background-color: #fdf6e9;
+            border-left: 3px solid #111111;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.92em;
+            color: #222222;
+            white-space: pre-line;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .story-photo {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .story-text {
+            white-space: pre-line;
+            font-size: 1.02em;
+            line-height: 1.75;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Скрытые переключатели -->
+    <input type="radio" name="story-tabs" id="story-tab1">
+    <input type="radio" name="story-tabs" id="story-tab2">
+
+    <!-- Кнопки названий -->
+    <div class="buttons-grid">
+        <label class="story-btn" for="story-tab1">Картина в гараже</label>
+        <label class="story-btn" for="story-tab2">Вторая история — гл. 1 (ч. 2)</label>
+    </div>
+
+    <!-- Блок вывода текста -->
+    <div class="story-viewer">
+        <!-- 1. Картина в гараже -->
+        <div class="story-panel" id="story-panel-1">
+            <div class="story-info">|  «Картина в гараже»
+| Фэндом: #original 
+| Направленность: джен 
+| Рейтинг: PG-13
+| Метки: советские страшилки, хоррор, от первого лица 
+| Автор: #malviinn
+| Редактор: #Green_Asa
+| Источник иллюстрации ИИ
+
+Читать здесь
+
+Давайте подумаем, сколько раз нас выручало что-то, хранящееся в захламленном гараже у отца...
+
+Оригинал: https://telegra.ph/Kartina-v-garazhe-10-24</div>
+            <div class="story-text">У каждого в доме есть такое место, такой кусочек, след, который остался от предыдущих хозяев, квартирантов, родственников из другой эпохи или просто строителей.
+
+И все это барахло передается веками по наследству.</div>
+        </div>
+
+        <!-- 2. Вторая история — гл. 1 (ч. 2) -->
+        <div class="story-panel" id="story-panel-2">
+            <div class="story-info">#original #джен
+Вторая история
+Описание: короткий драббл прямо из поста.</div>
+            <div class="story-text">#original #джен
+Вторая история
+Описание: короткий драббл прямо из поста.</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
