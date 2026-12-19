@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека драбблов</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .story-btn {
+            background-color: #f7ddb3;
+            color: #111111;
+            border: 1.5px solid #111111;
+            border-radius: 6px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+            min-width: 140px;
+            user-select: none;
+        }
+
+        .story-btn:hover {
+            background-color: #f0cf99;
+        }
+
+        #story-tab1:checked ~ .buttons-grid label[for="story-tab1"] {
+            background-color: #e6be80;
+            font-weight: 600;
+        }
+
+
+        .story-panel {
+            display: none;
+            margin-top: 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            padding: 20px 24px;
+            background-color: #fafafa;
+        }
+
+        #story-tab1:checked ~ .story-viewer #story-panel-1 {
+            display: block;
+        }
+
+
+        .story-info {
+            background-color: #fdf6e9;
+            border-left: 3px solid #111111;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.92em;
+            color: #222222;
+            white-space: pre-line;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .story-text {
+            white-space: pre-line;
+            font-size: 1.02em;
+            line-height: 1.75;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Скрытые переключатели -->
+    <input type="radio" name="story-tabs" id="story-tab1">
+
+    <!-- Кнопки названий -->
+    <div class="buttons-grid">
+        <label class="story-btn" for="story-tab1">Вулканический вулканец</label>
+    </div>
+
+    <!-- Блок вывода текста -->
+    <div class="story-viewer">
+        <!-- 1. Вулканический вулканец -->
+        <div class="story-panel" id="story-panel-1">
+            <div class="story-text">2026-03-03 12:06:48	7546	photos/photo_114@03-03-2026_12-06-48.jpg	"#startrek #spirk #DRABL #AlisaApril
+
+ Вулканический вулканец
+
+Содержание: драбл
+
+– Спок, а я знаю, почему вас называют вулканцами!
+
+– Потому что мы жители планеты Вулкан. Это же очевидно.
+
+– А вот и нет! Потому что вы сами на вулканы похожи! Вот стоит себе семь лет, гора горой. Твёрдый, надёжный, на нём лес растёт, на вершине – ледяная шапка и холод собачий. А потом... как даст извержение! Во всех смыслах. Хах! Ему облегчение, а всем, кто под это дело попал... Ай! А щипаться-то зачем? Мне ж теперь сидеть будет больно. Вот о чём и говорю! Извержение... Уй-уй-уй! Я не буду против подобного в спальне, но на капитанском мостике держите себя в руках!
+
+ПС идея подсказана Себой Драконом"</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
