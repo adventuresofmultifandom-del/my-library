@@ -109,6 +109,59 @@
             line-height: 1.75;
             color: #1a1a1a;
         }
+            #story-tab11:checked ~ .buttons-grid label[for="story-tab11"] {
+            background-color: #e6be80;
+            font-weight: 600;
+        }
+
+                #story-tab12:checked ~ .buttons-grid label[for="story-tab12"] {
+            background-color: #e6be80;
+            font-weight: 600;
+        }
+
+        #story-tab12:checked ~ .story-viewer #story-panel-12 {
+            display: block;
+        }
+/* Базовые стили для вложенных частей и глав */
+        .sub-buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e2e2;
+        }
+
+        .sub-btn {
+            background-color: #fdf6e9;
+            color: #111111;
+            border: 1px solid #111111;
+            border-radius: 5px;
+            padding: 7px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            user-select: none;
+        }
+
+        .sub-btn:hover {
+            background-color: #f7ddb3;
+        }
+
+        .sub-panel {
+            display: none;
+        }
+        #sub-12-1:checked ~ .sub-buttons-grid label[for="sub-12-1"],
+        #sub-12-2:checked ~ .sub-buttons-grid label[for="sub-12-2"] {
+            background-color: #e6be80;
+            font-weight: 600;
+            border-width: 1.5px;
+        }
+
+        #sub-12-1:checked ~ .sub-viewer #sub-panel-12-1,
+        #sub-12-2:checked ~ .sub-viewer #sub-panel-12-2 {
+            display: block;
+        }
     </style>
 </head>
 <body>
@@ -126,6 +179,7 @@
     <input type="radio" name="sherlock-tabs" id="sh-tab9">
     <input type="radio" name="sherlock-tabs" id="sh-tab10">
     <input type="radio" name="sherlock-tabs" id="sh-tab11">
+    <input type="radio" name="story-tabs" id="story-tab12">
 
     <!-- Кнопки названий -->
     <div class="buttons-grid">
@@ -138,8 +192,9 @@
         <label class="story-btn" for="sh-tab7">Письма в тишину</label>
         <label class="story-btn" for="sh-tab8">Рядом</label>
         <label class="story-btn" for="sh-tab9">Смешная мечта</label>
-            <label class="story-btn" for="sh-tab10">Желание (Часть 1)</label>
+        <label class="story-btn" for="sh-tab10">Желание (Часть 1)</label>
         <label class="story-btn" for="sh-tab11">Желание (Часть 2)</label>
+        <label class="story-btn" for="story-tab12">Золотой билет</label>
     </div>
 
     <!-- Блок вывода текста -->
@@ -399,6 +454,67 @@
 Джон не убрал записку, хотя то желание Шерлока осуществил. И сейчас надеялся, что Шерлок рано или поздно не откажет в ответной любезности. Как со свитером.
 
 "Прояви свою гениальность для меня ещё один раз. Будь, пожалуйста, живым".</div>
+        </div>
+        <!-- 12. Золотой билет (2 ч.) -->
+        <div class="story-panel" id="story-panel-12">
+            <input type="radio" name="sub-tabs-12" id="sub-12-1" checked>
+            <input type="radio" name="sub-tabs-12" id="sub-12-2">
+            <div class="sub-buttons-grid">
+                <label class="sub-btn" for="sub-12-1">Часть 1</label>
+                <label class="sub-btn" for="sub-12-2">Часть 2</label>
+            </div>
+            <div class="sub-viewer">
+                <div class="sub-panel" id="sub-panel-12-1">
+                    <div class="story-text">#sherlock #mystrade #DRABL #AlisaApril
+
+ Золотой билет ч.1
+
+"Лестрейд! Золотой билет вытянул Лестрейд!" – вопили кругом.
+
+– Неужели пойдёшь?! – хмельной коллега так хлопнул Грега по плечу, что чуть не сломал его. – Или, может, мне отдашь?! — тот пьяно дышал в ухо.
+
+Грег почти оттолкнул его. Почти сбежал с вечеринки.
+
+Да, он пойдёт.
+
+Грег изучал билет, на следующий день стоя у дверей самого дорогого роскошного и элитного... борделя под названием "Диоген", где за вечер в среднем тратили годовой оклад Лестрейда.
+
+Секса у него не было уже... Ладно, не стоит думать об этом. Успокоив себя парой вдохов, Грег переступил порог.
+
+– Добро пожаловать, – поприветствовал Грегори лично владелец клуба.
+
+Если чёрную пантеру превратить в человека и одеть в роскошный смокинг, как раз он и получился бы.
+
+Майкрофт Холмс.
+
+– Рады видеть нового гостя. Если вы изложите свои пожелания, я смогу помочь с выбором, – мягко мурлыкал Майкрофт. – Или желаете осмотреть здесь всё сами? Пригласить дам или кавалеров?
+
+Грег сглотнул.</div>
+                </div>
+                <div class="sub-panel" id="sub-panel-12-2">
+                    <div class="story-text">#sherlock #mystrade #DRABL #AlisaApril
+
+ Золотой билет ч. 2
+
+– Готов поставить бриллианты против орехов, что он выбрал тебя, – младший брат и одновременно главная звезда Диогена, Шерлок, прошёлся по губам последним штрихом блеска, оправил золотистый топик, одёрнул короткие кожаные шортики. Отвернулся от зеркала. – Так в чём интрига?
+
+Майкрофт вертел в пальцах алую розу.
+
+– Мы провели поистине приятный вечер. Ужин в нашем ресторане, музыка, наши лучшие номера с танцами и стриптизом, потом поднялись на крышу, посмотреть на звёзды с бокалом моего любимого вина.
+
+– Бла-бла-романтика. А по итогу тот люкс с кроватью-сердцем и джакузи? Ты его или он тебя?
+
+– Он… сказал, что не может так. Что очень мне благодарен за вечер, что я приятный собеседник, и очень ему нравлюсь. Но он желал бы близости в постели, только если бы я тоже этого хотел, а не был обязан.
+
+– Хм.
+
+– Легонько поцеловал в губы. Подарил эту розу. Сказал, что никогда не забудет этот вечер и сохранит билет.
+
+– И всё?
+
+– Ещё похвалил мой одеколон.</div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
