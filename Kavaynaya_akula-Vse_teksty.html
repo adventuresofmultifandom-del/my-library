@@ -62,7 +62,8 @@
         #tab7:checked ~ .buttons-grid label[for="tab7"],
         #tab8:checked ~ .buttons-grid label[for="tab8"],
         #tab9:checked ~ .buttons-grid label[for="tab9"],
-        #tab10:checked ~ .buttons-grid label[for="tab10"] {
+        #tab10:checked ~ .buttons-grid label[for="tab10"],
+        #tab11:checked ~ .buttons-grid label[for="tab11"] {
             background-color: #e6be80;
             font-weight: 600;
         }
@@ -86,7 +87,8 @@
         #tab7:checked ~ .story-viewer #story-7,
         #tab8:checked ~ .story-viewer #story-8,
         #tab9:checked ~ .story-viewer #story-9,
-        #tab10:checked ~ .story-viewer #story-10 {
+        #tab10:checked ~ .story-viewer #story-10,
+        #tab11:checked ~ .story-viewer #story-11 {
             display: block;
         }
 
@@ -162,6 +164,22 @@
             line-height: 1.75;
             color: #1a1a1a;
         }
+    
+        /* Подзаголовки разделов / фандомов между кнопками */
+        .section-title {
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111111;
+            margin: 14px 0 2px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid #e6be80;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
     </style>
 </head>
 <body>
@@ -178,9 +196,11 @@
     <input type="radio" name="tabs" id="tab8">
     <input type="radio" name="tabs" id="tab9">
     <input type="radio" name="tabs" id="tab10">
+    <input type="radio" name="tabs" id="tab11">
 
    <!-- Кнопки названий -->
     <div class="buttons-grid">
+             <div class="section-title">Атака титанов</div>
         <label class="story-btn" for="tab1">Вперёд</label>
         <label class="story-btn" for="tab6">Искупление?</label>
         <label class="story-btn" for="tab2">Искупление? (спешл)</label>
@@ -191,6 +211,7 @@
         <label class="story-btn" for="tab8">Вырастешь — поймёшь!</label>
         <label class="story-btn" for="tab9">Предвестники серьёзных разговоров</label>
         <label class="story-btn" for="tab10">Несбывшийся</label>
+        <label class="story-btn" for="tab11">История 11</label>
     </div>
 
     <!-- Блок вывода текста -->
@@ -1541,8 +1562,7 @@
             </div>
 
         </div> <!-- закрывает story-10 -->
-
-    </div> <!-- закрывает story-viewer -->
+ </div> <!-- закрывает story-viewer -->
 </div> <!-- закрывает container -->
 
 </body>
